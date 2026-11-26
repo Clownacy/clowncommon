@@ -258,7 +258,7 @@
 		#include <variant>
 
 		template<typename T, typename... Ts>
-		inline auto CC_Visit(T &&variant, Ts &&...visitors)
+		inline decltype(auto) CC_Visit(T &&variant, Ts &&...visitors)
 		{
 			return std::visit(CC_VisitHelper{std::forward<Ts>(visitors)...}, std::forward<T>(variant));
 		}
