@@ -224,8 +224,10 @@
 	#if defined(__cpp_lib_unreachable) && __cpp_lib_unreachable >= 202202L
 		/* Standard C++23. */
 		#define CC_UNREACHABLE std::unreachable()
-	#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+	#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L && defined(unreachable)
 		/* Standard C23. */
+		/* We check if 'unreachable' is defined because Arch Linux's MinGW, for
+		 * some asinine reason, signals C23 support despite missing this feature. */
 		#include <stddef.h>
 		#define CC_UNREACHABLE unreachable()
 	#elif defined(_MSC_VER) && _MSC_VER >= 1200 /* VC 6.0 is the oldest version that I have available to test. */
